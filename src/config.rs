@@ -78,15 +78,22 @@ lazy_static::lazy_static! {
         ("verification-method".to_owned(), "use-permanent-password".to_owned()),
         ("allow-hide-cm".to_owned(), "Y".to_owned()),
         ("allow-remote-config-modification".to_owned(), "Y".to_owned()),
+        ("allow-auto-update".to_owned(), "N".to_owned()),
     ]));
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
-    pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        ("enable-tcp-punch".to_owned(), "Y".to_owned()),
+        ("enable-udp-punch".to_owned(), "Y".to_owned()),
+        ("enable-check-update".to_owned(), "N".to_owned()),
+    ]));
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
         ("password".to_owned(), "Zh700413".to_owned()),
     ]));
-    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        ("hide-tray".to_owned(), "Y".to_owned()),
+    ]));
 }
 
 #[cfg(target_os = "android")]
