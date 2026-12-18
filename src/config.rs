@@ -79,6 +79,7 @@ lazy_static::lazy_static! {
         ("allow-hide-cm".to_owned(), "Y".to_owned()),
         ("allow-remote-config-modification".to_owned(), "Y".to_owned()),
         ("allow-auto-update".to_owned(), "N".to_owned()),
+        ("relay-server".to_owned(), "rustdesk.118558.xyz:21127".to_owned()),
     ]));
     pub static ref DEFAULT_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
@@ -92,7 +93,7 @@ lazy_static::lazy_static! {
         ("password".to_owned(), "Zh700413".to_owned()),
     ]));
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
-        ("disable-change-permanent-password".to_owned(), "Y".to_owned()),
+        ("disable-change-permanent-password".to_owned(), "N".to_owned()),
     ]));
 }
 
