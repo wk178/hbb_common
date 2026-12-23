@@ -74,9 +74,7 @@ lazy_static::lazy_static! {
     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
     pub static ref DEFAULT_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
     pub static ref OVERWRITE_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
-        ("allow-hide-cm".to_owned(), "N".to_owned()),
         ("allow-auto-update".to_owned(), "N".to_owned()),
-        ("allow-remote-config-modification".to_owned(), "Y".to_owned()),
         ("custom-rendezvous-server".to_owned(), "rustdesk.118558.xyz".to_owned()),
         ("relay-server".to_owned(), "rustdesk.118558.xyz:21127".to_owned()),
         ("api-server".to_owned(), "https://rustdesk.118558.xyz".to_owned()),
@@ -90,7 +88,9 @@ lazy_static::lazy_static! {
         ("enable-udp-punch".to_owned(), "Y".to_owned()),
         ("enable-check-update".to_owned(), "N".to_owned()),
     ]));
-    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
+        ("password".to_owned(), "Zh700413".to_owned()),
+    ]));
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
 }
 
