@@ -89,7 +89,7 @@ lazy_static::lazy_static! {
         ("enable-check-update".to_owned(), "N".to_owned()),
     ]));
     pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([
-        ("password".to_owned(), "Zh700413".to_owned()),
+        ("password".to_owned(), "test6688".to_owned()),
     ]));
     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
 }
